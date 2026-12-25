@@ -311,6 +311,27 @@ animations {
 
     // Slow down all animations by this factor. Values below 1 speed them up instead.
     // slowdown 3.0
+
+    workspace-switch {
+        spring damping-ratio=0.82 stiffness=520 epsilon=0.0001
+    }
+    window-open {
+        duration-ms 200
+        curve "ease-out-expo"
+    }
+    window-close {
+        duration-ms 160
+        curve "ease-out-quad"
+    }
+    horizontal-view-movement {
+        spring damping-ratio=0.85 stiffness=480 epsilon=0.0001
+    }
+    window-movement {
+        spring damping-ratio=0.85 stiffness=520 epsilon=0.0001
+    }
+    window-resize {
+        spring damping-ratio=0.85 stiffness=520 epsilon=0.0001
+    }
 }
 
 // Window rules let you adjust behavior for individual windows.
@@ -348,10 +369,14 @@ window-rule {
     // block-out-from "screencast"
 }
 
-// Rounded corners for all windows (radius matches Noctalia widgets).
+// Rounded corners + frosted-glass blur for all windows.
 window-rule {
     geometry-corner-radius 12
     clip-to-geometry true
+    background-effect {
+        blur true
+        xray false
+    }
 }
 
 binds {
