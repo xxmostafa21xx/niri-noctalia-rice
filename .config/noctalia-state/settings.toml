@@ -1,0 +1,248 @@
+[bar.default]
+compositor_blur = true
+enabled = true
+end = [
+    "notoxus/media-island:now-playing",
+    "tmelik/system-monitor:summary",
+    "alexander/screen-toolkit:widget",
+    "noctalia/timer:bar",
+    "tray",
+    "notifications",
+    "network",
+    "bluetooth",
+    "volume",
+    "brightness",
+    "battery",
+    "control-center",
+    "session"
+]
+start = [
+    "launcher",
+    "ishan0121/wallpaper-deck:bar",
+    "noctalia/wallhaven:wallhaven",
+    "noctalia/screen_recorder:recorder",
+    "vn1k/cursor:widget",
+    "local/gaming_mode:toggle",
+    "teagar/niri-workspace-preview:preview",
+    "noctalia/bongocat:cat"
+]
+
+[desktop_widgets]
+enabled = true
+schema_version = 2
+widget_order = [
+    "desktop-clock@eDP-1",
+    "desktop-widget-0000000000000001",
+    "desktop-widget-0000000000000002",
+    "desktop-widget-0000000000000004"
+]
+
+    [desktop_widgets.grid]
+    cell_size = 16
+    major_interval = 4
+    visible = true
+
+    [desktop_widgets.widget."desktop-clock@eDP-1"]
+    box_height = 240.0
+    box_width = 800.0
+    cx = 667.0
+    cy = 232.0
+    output = "eDP-1"
+    placement_height = 768.0
+    placement_width = 1366.0
+    rotation = 0.0
+    type = "clock"
+
+        [desktop_widgets.widget."desktop-clock@eDP-1".settings]
+        background = false
+        center_text = true
+        clock_style = "digital"
+        font_family = "DejaVu Serif"
+        shadow = true
+
+    [desktop_widgets.widget.desktop-widget-0000000000000001]
+    box_height = 192.0
+    box_width = 592.0
+    cx = 307.0
+    cy = 560.0
+    output = "eDP-1"
+    placement_height = 768.0
+    placement_width = 1366.0
+    rotation = 0.0
+    type = "noctalia/lyrics:desktop"
+
+        [desktop_widgets.widget.desktop-widget-0000000000000001.settings]
+        background = true
+        background_opacity = 0.38
+        background_padding = 5
+        background_radius = 9
+        color = "on_surface"
+        font_size = 17
+        hide_when_idle = true
+        hide_when_no_media = true
+        line_count = 6
+        shadow = true
+
+    [desktop_widgets.widget.desktop-widget-0000000000000002]
+    box_height = 208.0
+    box_width = 336.0
+    cx = 187.0
+    cy = 280.0
+    output = "eDP-1"
+    placement_height = 768.0
+    placement_width = 1366.0
+    rotation = 0.0
+    type = "weather"
+
+        [desktop_widgets.widget.desktop-widget-0000000000000002.settings]
+        background = false
+        show_forecast = true
+
+    [desktop_widgets.widget.desktop-widget-0000000000000004]
+    box_height = 192.0
+    box_width = 160.0
+    cx = 1179.0
+    cy = 224.0
+    output = "eDP-1"
+    placement_height = 768.0
+    placement_width = 1366.0
+    rotation = 0.0
+    type = "fancy_audio_visualizer"
+
+        [desktop_widgets.widget.desktop-widget-0000000000000004.settings]
+        background = false
+
+[idle]
+behavior_order = [ "lock", "screen-off", "lock-and-suspend", "shutdown" ]
+
+    [idle.behavior.lock]
+    enabled = true
+    timeout = 600.0
+
+    [idle.behavior.lock-and-suspend]
+    enabled = true
+    timeout = 900.0
+
+    [idle.behavior.screen-off]
+    enabled = true
+    locked_timeout = 30.0
+    timeout = 600.0
+
+    [idle.behavior.shutdown]
+    action = "custom"
+    command = "systemctl poweroff"
+    enabled = true
+    timeout = 3600.0
+
+[location]
+auto_locate = true
+
+[lockscreen]
+transition = [ "crt", "honeycomb" ]
+
+[lockscreen_widgets]
+enabled = false
+schema_version = 2
+widget_order = [ "lockscreen-login-box@eDP-1" ]
+
+    [lockscreen_widgets.grid]
+    cell_size = 16
+    major_interval = 4
+    visible = true
+
+    [lockscreen_widgets.widget."lockscreen-login-box@eDP-1"]
+    box_height = 196.0
+    box_width = 810.0
+    cx = 683.0
+    cy = 586.0
+    output = "eDP-1"
+    placement_height = 768.0
+    placement_width = 1366.0
+    rotation = 0.0
+    type = "login_box"
+
+        [lockscreen_widgets.widget."lockscreen-login-box@eDP-1".settings]
+        background_color = "surface_container"
+        background_opacity = 0.88
+        background_radius = 12.0
+        center_password_text = false
+        input_opacity = 1.0
+        input_radius = 6.0
+        layout = "regular"
+        show_caps_lock = true
+        show_keyboard_layout = true
+        show_login_button = true
+        show_media = true
+        show_media_controls = true
+        show_password_reveal = true
+        show_session_buttons = true
+        show_unlock_hint = true
+        show_weather = true
+
+[plugin_settings."ishan0121/wallpaper-deck"]
+extra_wallpaper_dir = "/home/mustafa/Pictures/Wallpapers"
+wallpaper_dir = "/home/mustafa/Pictures/Wallpapers"
+
+[plugin_settings."noctalia/wallhaven"]
+api_key = "Q3PJit4LyrFssvV6t61x4OC2tQuSOU7A"
+
+[plugins]
+enabled = [
+    "vn1k/cursor",
+    "noctalia/wallhaven",
+    "ishan0121/wallpaper-deck",
+    "yuuto/calculator",
+    "noctalia/screen_recorder",
+    "local/gaming_mode",
+    "noctalia/mpvpaper",
+    "noctalia/lyrics",
+    "noctalia/wallpaper_depth",
+    "notoxus/media-island",
+    "teagar/niri-workspace-preview",
+    "h465855hgg/cursor-effects",
+    "tmelik/system-monitor",
+    "alexander/screen-toolkit",
+    "noctalia/timer",
+    "kenn/keybind-cheatsheet",
+    "noctalia/bongocat"
+]
+
+    [[plugins.source]]
+    kind = "git"
+    name = "official"
+
+    [[plugins.source]]
+    kind = "git"
+    name = "community"
+
+    [[plugins.source]]
+    kind = "path"
+    location = "/home/mustafa/.config/noctalia/local-plugins"
+    name = "local"
+
+[theme]
+builtin = "Ayu"
+source = "wallpaper"
+wallpaper_scheme = "m3-content"
+
+    [theme.templates]
+    builtin_ids = [ "kitty", "gtk3", "gtk4", "qt", "niri", "kcolorscheme", "btop" ]
+    community_ids = [ "brave", "micro", "fastfetch" ]
+    enable_builtin_templates = true
+    enable_community_templates = true
+
+[wallpaper]
+directory = "~/Pictures/Wallpapers"
+transition = [ "crt", "honeycomb" ]
+
+    [wallpaper.default]
+    path = "/home/mustafa/Pictures/Wallpapers/wallhaven-212d8m.png"
+
+    [wallpaper.last]
+    path = "/home/mustafa/Pictures/Wallpapers/wallhaven-212d8m.png"
+
+    [wallpaper.monitors.eDP-1]
+    path = "/home/mustafa/Pictures/Wallpapers/wallhaven-212d8m.png"
+
+[widget.clock]
+format = "{:%I:%M:%S %p}"

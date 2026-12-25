@@ -1,0 +1,12 @@
+id = "local/gaming_mode"
+name = "Gaming Mode"
+version = "1.0.0"
+plugin_api = 56
+author = "local"
+license = "MIT"
+icon = "device-gamepad-2"
+description = "Toggle Gaming Mode: disables niri animations, shadows, blur, and video wallpapers, sets performance power profile."
+
+[[widget]]
+id = "toggle"
+entry = "widget.luau"

@@ -1,0 +1,5 @@
+[theme.templates]
+enable_builtin_templates = true
+enable_community_templates = true
+builtin_ids = ["kitty", "gtk3", "gtk4", "qt", "niri", "kcolorscheme", "btop"]
+community_ids = ["brave", "micro", "fastfetch"]
