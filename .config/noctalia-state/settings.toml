@@ -1,5 +1,6 @@
 [bar.default]
 capsule = true
+capsule_padding = 2.0
 compositor_blur = true
 enabled = true
 end = [
