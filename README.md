@@ -1,8 +1,20 @@
 # Niri + Noctalia Rice (CachyOS / Arch Linux)
 
-![Desktop Preview](./preview.png)
+![Desktop & Wallpaper Depth](./screenshots/1-desktop-depth.png)
 
-Custom dark rice built around **Niri** + **Noctalia Shell**, featuring dynamic wallpaper theming, depth-masked desktop widgets, custom Screen Recorder quick-options popup, Gaming Mode toggle, and Pokeget + Fastfetch.
+Custom dark rice built around **Niri** + **Noctalia Shell**, featuring dynamic wallpaper theming, depth-masked desktop widgets, custom Screen Recorder quick-options popup, Gaming Mode toggle, frosted-glass Kitty blur, and Pokeget + Fastfetch.
+
+---
+
+## Screenshots
+
+| Wallpaper Deck | Screen Recorder Popup |
+|---|---|
+| ![Wallpaper Deck](./screenshots/2-wallpaper-deck.png) | ![Screen Recorder](./screenshots/3-screen-recorder.png) |
+
+| Kitty + Fastfetch + Pokeget | Niri Overview |
+|---|---|
+| ![Kitty Fastfetch](./screenshots/4-kitty-fastfetch.png) | ![Niri Overview](./screenshots/5-niri-overview.png) |
 
 ---
 
