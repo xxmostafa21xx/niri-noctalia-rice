@@ -1,6 +1,7 @@
 [bar.default]
 capsule = true
 capsule_padding = 2.0
+center = []
 compositor_blur = true
 enabled = true
 end = [
@@ -26,7 +27,8 @@ start = [
     "vn1k/cursor:widget",
     "local/gaming_mode:toggle",
     "teagar/niri-workspace-preview:preview",
-    "noctalia/bongocat:cat"
+    "noctalia/bongocat:cat",
+    "clock"
 ]
 
 [desktop_widgets]
