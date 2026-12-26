@@ -103,8 +103,8 @@ widget_order = [
     [desktop_widgets.widget.desktop-widget-clearclock]
     box_height = 240.0
     box_width = 760.0
-    cx = 640.0
-    cy = 185.0
+    cx = 683.0
+    cy = 184.0
     output = "eDP-1"
     placement_height = 768.0
     placement_width = 1366.0
@@ -131,22 +131,22 @@ behavior_order = [ "lock", "screen-off", "lock-and-suspend", "shutdown" ]
 
     [idle.behavior.lock]
     enabled = true
-    timeout = 600.0
+    timeout = 600
 
     [idle.behavior.lock-and-suspend]
-    enabled = true
+    enabled = false
     timeout = 900.0
 
     [idle.behavior.screen-off]
     enabled = true
-    locked_timeout = 30.0
-    timeout = 600.0
+    locked_timeout = 300
+    timeout = 900
 
     [idle.behavior.shutdown]
     action = "custom"
     command = "systemctl poweroff"
     enabled = true
-    timeout = 3600.0
+    timeout = 3600
 
 [location]
 auto_locate = true
@@ -246,7 +246,7 @@ source = "wallpaper"
 
     [theme.templates]
     builtin_ids = [ "kitty", "gtk3", "gtk4", "qt", "niri", "kcolorscheme", "btop" ]
-    community_ids = [ "brave", "micro", "fastfetch" ]
+    community_ids = [ "brave", "micro", "fastfetch", "discord", "spicetify-noctalia", "papirus-icons", "lazygit" ]
     enable_builtin_templates = true
     enable_community_templates = true
 
@@ -255,13 +255,13 @@ directory = "~/Pictures/Wallpapers"
 transition = [ "crt", "honeycomb" ]
 
     [wallpaper.default]
-    path = "/home/mustafa/Pictures/Wallpapers/wallhaven-2yp2xx.png"
+    path = "/home/mustafa/Pictures/Wallpapers/wallhaven-k8r5d6.jpg"
 
     [wallpaper.last]
-    path = "/home/mustafa/Pictures/Wallpapers/wallhaven-2yp2xx.png"
+    path = "/home/mustafa/Pictures/Wallpapers/wallhaven-k8r5d6.jpg"
 
     [wallpaper.monitors.eDP-1]
-    path = "/home/mustafa/Pictures/Wallpapers/wallhaven-2yp2xx.png"
+    path = "/home/mustafa/Pictures/Wallpapers/wallhaven-k8r5d6.jpg"
 
 [widget.clock]
 format = "{:%I:%M:%S %p}"
