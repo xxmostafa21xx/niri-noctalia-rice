@@ -46,9 +46,9 @@ widget_order = [
 
     [desktop_widgets.widget."desktop-clock@eDP-1"]
     box_height = 240.0
-    box_width = 800.0
+    box_width = 680.0
     cx = 667.0
-    cy = 232.0
+    cy = 155.0
     output = "eDP-1"
     placement_height = 768.0
     placement_width = 1366.0
@@ -196,16 +196,16 @@ enabled = [
     "yuuto/calculator",
     "noctalia/screen_recorder",
     "local/gaming_mode",
-    "noctalia/mpvpaper",
-    "noctalia/lyrics",
-    "noctalia/wallpaper_depth",
     "notoxus/media-island",
     "teagar/niri-workspace-preview",
-    "h465855hgg/cursor-effects",
     "tmelik/system-monitor",
     "alexander/screen-toolkit",
     "noctalia/timer",
     "kenn/keybind-cheatsheet",
+    "noctalia/mpvpaper",
+    "noctalia/wallpaper_depth",
+    "noctalia/lyrics",
+    "h465855hgg/cursor-effects",
     "noctalia/bongocat"
 ]
 
