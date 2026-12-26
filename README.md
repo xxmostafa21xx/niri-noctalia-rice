@@ -33,6 +33,7 @@ Custom dark rice built around **Niri** + **Noctalia Shell**, featuring dynamic w
 - **Lockscreen**: Blurred desktop background (`blur_intensity = 0.7`) with subtle surface tint.
 - **Terminal & Shell (`kitty` + `fish`)**: Frosted-glass Kitty (`background_opacity 0.82`, `cursor_trail 3`), custom two-line Fish prompt with git branch/status, `eza` (`ls`/`ll`/`lt`), `bat` (`cat`), `fzf` (`Ctrl+R` / `Ctrl+T`), and Pokeget + Fastfetch.
 - **Editor & File Manager (`neovim` + `yazi`)**: **LazyVim** with transparent `tokyonight` (`lua/plugins/noctalia.lua`) and **Yazi** (`yazi.toml` / `theme.toml`) styled to match Noctalia.
+- **Icons, Cursor & Apps**: `Papirus-Dark` (auto-tinted via Noctalia `papirus-icons`), `Bibata-Modern-Classic` cursor synced across Niri, GTK, Qt, Flatpak, and login environment, plus dynamic Noctalia theming for **Equibop** (`discord` template) and **Spotify** (`spicetify-noctalia` template).
 
 ---
 
