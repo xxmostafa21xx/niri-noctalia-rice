@@ -356,6 +356,11 @@ layer-rule {
 
 spawn-at-startup "/home/mustafa/.local/bin/niri-overview-backdrop.sh"
 
+cursor {
+    xcursor-theme "Bibata-Modern-Classic"
+    xcursor-size 24
+}
+
 recent-windows {
     debounce-ms 750
     open-delay-ms 120
