@@ -332,6 +332,40 @@ animations {
     window-resize {
         spring damping-ratio=0.85 stiffness=520 epsilon=0.0001
     }
+    overview-open-close {
+        spring damping-ratio=0.82 stiffness=560 epsilon=0.0001
+    }
+}
+
+overview {
+    zoom 0.45
+    backdrop-color "#11111b"
+    workspace-shadow {
+        softness 45
+        spread 12
+        offset x=0 y=8
+        color "#00000088"
+    }
+}
+
+layer-rule {
+    match namespace="^noctalia-wallpaper$"
+    place-within-backdrop true
+}
+
+recent-windows {
+    debounce-ms 750
+    open-delay-ms 120
+    highlight {
+        active-color "#cba6f7"
+        urgent-color "#f38ba8"
+        padding 24
+        corner-radius 12
+    }
+    previews {
+        max-height 480
+        max-scale 0.5
+    }
 }
 
 // Window rules let you adjust behavior for individual windows.
