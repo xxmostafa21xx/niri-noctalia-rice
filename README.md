@@ -37,32 +37,7 @@ Custom dark rice built around **Niri** + **Noctalia Shell**, featuring dynamic w
 
 ---
 
-## 1. Install Packages
-
-### Official Repos (`pacman`)
-```sh
-sudo pacman -S --needed \
-  niri kitty fish neovim yazi eza bat fzf fastfetch btop micro dolphin \
-  qt6ct breeze gpu-screen-recorder slurp socat matugen imagemagick \
-  evtest xdg-desktop-portal-gnome python-pillow playerctl brightnessctl \
-  gnome-keyring jq ttf-meslo-nerd ttf-fantasque-nerd discord \
-  sddm qt6-multimedia qt6-svg qt6-5compat qt6-declarative
-```
-> **Note:** `noctalia` is in CachyOS's repo (`sudo pacman -S noctalia`). On plain Arch Linux, install it from AUR with `paru -S noctalia`.
-
-### AUR (`paru`)
-```sh
-paru -S --needed pokeget brave-bin
-```
-
-### Flatpak *(optional)*
-```sh
-flatpak install flathub io.github.catpieleaf.Stud
-```
-
----
-
-## 2. Clone & Install the Rice
+## 1. Clone & Install the Rice
 
 ```sh
 git clone https://github.com/xxmostafa21xx/niri-noctalia-rice.git
@@ -70,11 +45,11 @@ cd niri-noctalia-rice
 chmod +x install.sh
 ./install.sh
 ```
-> Make sure your user is in the `input` group (`sudo usermod -aG input $USER` and re-login) so **Bongo Cat** reacts to keyboard presses via `evtest`.
+> `install.sh` automatically installs all core packages, copies configs, sets up the `input` group for **Bongo Cat**, and prompts you for optional extras (terminal tools, **Equibop + Spicetify**, and **Brave**).
 
 ---
 
-## 3. SDDM & GRUB Themes *(optional)*
+## 2. SDDM & GRUB Themes *(optional)*
 
 ### SDDM — [Qylock](https://github.com/Darkkal44/qylock)
 ```sh
@@ -92,7 +67,7 @@ Choose **1 (White)** or **2 (Black)**.
 
 ---
 
-## 4. Post-Install Setup
+## 3. Post-Install Setup
 
 1. **Reboot** once so `/etc/systemd/logind.conf.d/powerbutton.conf` (`HandlePowerKey=ignore`) and the `input` group (for Bongo Cat keyboard mode) take effect.
 2. **Download the Wallpaper Depth model** (one-time ~99 MB):
