@@ -316,12 +316,43 @@ animations {
         spring damping-ratio=0.82 stiffness=520 epsilon=0.0001
     }
     window-open {
-        duration-ms 200
+        duration-ms 220
         curve "ease-out-expo"
+        custom-shader r"
+            vec4 open_color(vec3 coords_geo, vec3 size_geo) {
+                if (coords_geo.x < 0.0 || coords_geo.x > 1.0 || coords_geo.y < 0.0 || coords_geo.y > 1.0) {
+                    return vec4(0.0);
+                }
+                vec3 coords_tex = niri_geo_to_tex * coords_geo;
+                vec4 color = texture2D(niri_tex, coords_tex.st);
+                float p = niri_clamped_progress;
+                float scale = mix(0.92, 1.0, p);
+                vec2 centered = (coords_geo.xy - 0.5) / scale + 0.5;
+                if (centered.x < 0.0 || centered.x > 1.0 || centered.y < 0.0 || centered.y > 1.0) {
+                    return vec4(0.0);
+                }
+                vec3 scaled_tex = niri_geo_to_tex * vec3(centered, 1.0);
+                color = texture2D(niri_tex, scaled_tex.st);
+                return color * p;
+            }
+        "
     }
     window-close {
-        duration-ms 160
+        duration-ms 180
         curve "ease-out-quad"
+        custom-shader r"
+            vec4 close_color(vec3 coords_geo, vec3 size_geo) {
+                float p = 1.0 - niri_clamped_progress;
+                float scale = mix(0.92, 1.0, p);
+                vec2 centered = (coords_geo.xy - 0.5) / scale + 0.5;
+                if (centered.x < 0.0 || centered.x > 1.0 || centered.y < 0.0 || centered.y > 1.0) {
+                    return vec4(0.0);
+                }
+                vec3 scaled_tex = niri_geo_to_tex * vec3(centered, 1.0);
+                vec4 color = texture2D(niri_tex, scaled_tex.st);
+                return color * p;
+            }
+        "
     }
     horizontal-view-movement {
         spring damping-ratio=0.85 stiffness=480 epsilon=0.0001

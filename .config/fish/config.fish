@@ -22,6 +22,21 @@ if status is-interactive
     if type -q fzf
         fzf --fish | source
     end
+
+    # zoxide smart cd (z <dir>)
+    if type -q zoxide
+        zoxide init fish | source
+    end
+
+    # atuin synced/searchable shell history
+    if type -q atuin
+        atuin init fish | source
+    end
+
+    # lazygit shortcut
+    if type -q lazygit
+        alias lg='lazygit'
+    end
 end
 
 # overwrite greeting
