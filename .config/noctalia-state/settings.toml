@@ -25,12 +25,10 @@ start = [
     "launcher",
     "ishan0121/wallpaper-deck:bar",
     "noctalia/wallhaven:wallhaven",
-    "noctalia/mpvpaper:mpvpaper",
     "noctalia/screen_recorder:recorder",
     "vn1k/cursor:widget",
     "local/gaming_mode:toggle",
-    "teagar/niri-workspace-preview:preview",
-    "noctalia/bongocat:cat"
+    "teagar/niri-workspace-preview:preview"
 ]
 
 [desktop_widgets]
@@ -131,7 +129,7 @@ widget_order = [
     placement_height = 768.0
     placement_width = 1366.0
     rotation = 0.0
-    settings = { adaptiveColors = true, adaptiveGradients = true, background = false, clockFontFamily = "ccdefault", clockFontSize = 112, clockSeparator = ":", clockShowSeconds = true, clockUse24hFormat = false, dateFontSize = 18, dayFontSize = 56, renderInstance = "desktop-widget-clearclock" }
+    settings = { adaptiveColors = true, adaptiveGradients = false, background = false, clockFontFamily = "ccdefault", clockFontSize = 112, clockSeparator = ":", clockShowSeconds = true, clockUse24hFormat = false, dateFontSize = 18, dayFontSize = 56, renderInstance = "desktop-widget-clearclock" }
     type = "nirusaki/clearclock:desktop"
 
 [idle]
@@ -225,11 +223,9 @@ enabled = [
     "alexander/screen-toolkit",
     "noctalia/timer",
     "kenn/keybind-cheatsheet",
-    "noctalia/mpvpaper",
     "noctalia/wallpaper_depth",
     "noctalia/lyrics",
     "h465855hgg/cursor-effects",
-    "noctalia/bongocat",
     "nirusaki/clearclock",
     "yuuto/arch-updater",
     "noctalia/notes",
@@ -264,13 +260,13 @@ directory = "~/Pictures/Wallpapers"
 transition = [ "crt", "honeycomb" ]
 
     [wallpaper.default]
-    path = "/home/mustafa/Pictures/Wallpapers/wallhaven-pomg7m.png"
+    path = "/home/mustafa/Pictures/Wallpapers/wallhaven-8g6321.jpg"
 
     [wallpaper.last]
-    path = "/home/mustafa/Pictures/Wallpapers/wallhaven-pomg7m.png"
+    path = "/home/mustafa/Pictures/Wallpapers/wallhaven-8g6321.jpg"
 
     [wallpaper.monitors.eDP-1]
-    path = "/home/mustafa/Pictures/Wallpapers/wallhaven-pomg7m.png"
+    path = "/home/mustafa/Pictures/Wallpapers/wallhaven-8g6321.jpg"
 
 [widget.clock]
 format = "{:%I:%M:%S %p}"
