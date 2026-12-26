@@ -1,0 +1,12 @@
+[mgr]
+ratio = [1, 4, 3]
+sort_by = "alphabetical"
+sort_dir_first = true
+show_hidden = false
+show_symlink = true
+
+[preview]
+image_filter = "triangle"
+image_quality = 75
+max_width = 1000
+max_height = 1000

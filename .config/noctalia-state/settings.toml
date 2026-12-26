@@ -25,6 +25,7 @@ start = [
     "launcher",
     "ishan0121/wallpaper-deck:bar",
     "noctalia/wallhaven:wallhaven",
+    "noctalia/mpvpaper:mpvpaper",
     "noctalia/screen_recorder:recorder",
     "vn1k/cursor:widget",
     "local/gaming_mode:toggle",
@@ -63,7 +64,7 @@ widget_order = [
         background = false
         center_text = true
         clock_style = "digital"
-        font_family = "Poppins"
+        font_family = ""
         format = "{:%I:%M:%S %p}"
         shadow = true
         show_seconds = true
@@ -130,7 +131,7 @@ widget_order = [
     placement_height = 768.0
     placement_width = 1366.0
     rotation = 0.0
-    settings = { adaptiveColors = true, adaptiveGradients = true, background = false, clockFontFamily = "Poppins", clockFontSize = 112, clockSeparator = ":", clockShowSeconds = true, clockUse24hFormat = false, dateFontSize = 18, dayFontSize = 56, renderInstance = "desktop-widget-clearclock" }
+    settings = { adaptiveColors = true, adaptiveGradients = true, background = false, clockFontFamily = "ccdefault", clockFontSize = 112, clockSeparator = ":", clockShowSeconds = true, clockUse24hFormat = false, dateFontSize = 18, dayFontSize = 56, renderInstance = "desktop-widget-clearclock" }
     type = "nirusaki/clearclock:desktop"
 
 [idle]
@@ -263,13 +264,13 @@ directory = "~/Pictures/Wallpapers"
 transition = [ "crt", "honeycomb" ]
 
     [wallpaper.default]
-    path = "/home/mustafa/Pictures/Wallpapers/wallhaven-8g6321.jpg"
+    path = "/home/mustafa/Pictures/Wallpapers/wallhaven-pomg7m.png"
 
     [wallpaper.last]
-    path = "/home/mustafa/Pictures/Wallpapers/wallhaven-8g6321.jpg"
+    path = "/home/mustafa/Pictures/Wallpapers/wallhaven-pomg7m.png"
 
     [wallpaper.monitors.eDP-1]
-    path = "/home/mustafa/Pictures/Wallpapers/wallhaven-8g6321.jpg"
+    path = "/home/mustafa/Pictures/Wallpapers/wallhaven-pomg7m.png"
 
 [widget.clock]
 format = "{:%I:%M:%S %p}"
