@@ -1,7 +1,7 @@
 [bar.default]
 capsule = true
 capsule_padding = 2.0
-center = [ "clock", "notoxus/media-island:now-playing" ]
+center = [ "clock" ]
 compositor_blur = true
 enabled = true
 end = [
@@ -29,7 +29,8 @@ start = [
     "vn1k/cursor:widget",
     "local/gaming_mode:toggle",
     "teagar/niri-workspace-preview:preview",
-    "noctalia/bongocat:cat"
+    "noctalia/bongocat:cat",
+    "notoxus/media-island:now-playing"
 ]
 
 [desktop_widgets]
@@ -254,13 +255,13 @@ directory = "~/Pictures/Wallpapers"
 transition = [ "crt", "honeycomb" ]
 
     [wallpaper.default]
-    path = "/home/mustafa/Pictures/Wallpapers/wallhaven-8g6321.jpg"
+    path = "/home/mustafa/Pictures/Wallpapers/wallhaven-2yp2xx.png"
 
     [wallpaper.last]
-    path = "/home/mustafa/Pictures/Wallpapers/wallhaven-8g6321.jpg"
+    path = "/home/mustafa/Pictures/Wallpapers/wallhaven-2yp2xx.png"
 
     [wallpaper.monitors.eDP-1]
-    path = "/home/mustafa/Pictures/Wallpapers/wallhaven-8g6321.jpg"
+    path = "/home/mustafa/Pictures/Wallpapers/wallhaven-2yp2xx.png"
 
 [widget.clock]
 format = "{:%I:%M:%S %p}"
