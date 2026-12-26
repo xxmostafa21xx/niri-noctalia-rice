@@ -5,6 +5,9 @@ center = [ "clock", "notoxus/media-island:now-playing" ]
 compositor_blur = true
 enabled = true
 end = [
+    "yuuto/arch-updater:widget",
+    "noctalia/notes:notes",
+    "oldirtty/color_picker:widget",
     "tmelik/system-monitor:summary",
     "alexander/screen-toolkit:widget",
     "noctalia/timer:bar",
@@ -120,14 +123,14 @@ widget_order = [
     [desktop_widgets.widget.desktop-widget-clearclock]
     box_height = 240.0
     box_width = 760.0
-    cx = 683.0
-    cy = 165.0
+    cx = 640.0
+    cy = 155.0
     enabled = true
     output = "eDP-1"
     placement_height = 768.0
     placement_width = 1366.0
     rotation = 0.0
-    settings = { adaptiveColors = true, adaptiveGradients = true, background = false, clockFontFamily = "Poppins", clockFontSize = 140, clockSeparator = ":", clockShowSeconds = true, clockUse24hFormat = false, dateFontSize = 20, dayFontSize = 68, renderInstance = "desktop-widget-clearclock" }
+    settings = { adaptiveColors = true, adaptiveGradients = true, background = false, clockFontFamily = "Poppins", clockFontSize = 112, clockSeparator = ":", clockShowSeconds = true, clockUse24hFormat = false, dateFontSize = 18, dayFontSize = 56, renderInstance = "desktop-widget-clearclock" }
     type = "nirusaki/clearclock:desktop"
 
 [idle]
@@ -156,6 +159,9 @@ behavior_order = [ "lock", "screen-off", "lock-and-suspend", "shutdown" ]
 auto_locate = true
 
 [lockscreen]
+blur_intensity = 0.7
+blurred_desktop = true
+tint_intensity = 0.25
 transition = [ "crt", "honeycomb" ]
 
 [lockscreen_widgets]
@@ -223,7 +229,10 @@ enabled = [
     "noctalia/lyrics",
     "h465855hgg/cursor-effects",
     "noctalia/bongocat",
-    "nirusaki/clearclock"
+    "nirusaki/clearclock",
+    "yuuto/arch-updater",
+    "noctalia/notes",
+    "oldirtty/color_picker"
 ]
 
     [[plugins.source]]

@@ -1,5 +1,29 @@
 source /usr/share/cachyos-fish-config/cachyos-config.fish
 
+# Kitty + Fish rice extras
+if status is-interactive
+    # Modern ls via eza
+    if type -q eza
+        alias ls='eza --icons --group-directories-first'
+        alias ll='eza -la --icons --group-directories-first --git'
+        alias lt='eza --tree --level=2 --icons'
+    end
+
+    # Modern cat via bat
+    if type -q bat
+        alias cat='bat --paging=never'
+    end
+
+    # Quick rice helpers
+    alias ff='fastfetch'
+    alias rice-push='git -C ~/niri-noctalia-rice push'
+
+    # fzf keybindings (Ctrl+R history, Ctrl+T files)
+    if type -q fzf
+        fzf --fish | source
+    end
+end
+
 # overwrite greeting
 # potentially disabling fastfetch
 #function fish_greeting
