@@ -348,6 +348,14 @@ overview {
     }
 }
 
+// Blurred liquid-frosted wallpaper exclusively in Niri Overview backdrop (swaybg).
+layer-rule {
+    match namespace="^wallpaper$"
+    place-within-backdrop true
+}
+
+spawn-at-startup "/home/mustafa/.local/bin/niri-overview-backdrop.sh"
+
 recent-windows {
     debounce-ms 750
     open-delay-ms 120
