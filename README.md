@@ -8,13 +8,17 @@ Custom dark rice built around **Niri** + **Noctalia Shell**, featuring dynamic w
 
 ## Screenshots
 
-| Wallpaper Deck | Screen Recorder Popup |
+| Kitty + Fastfetch + Pokeget | btop (Noctalia Theme) |
 |---|---|
-| ![Wallpaper Deck](./screenshots/2-wallpaper-deck.png) | ![Screen Recorder](./screenshots/3-screen-recorder.png) |
+| ![Kitty Fastfetch](./screenshots/2-kitty-fastfetch.png) | ![btop](./screenshots/3-kitty-btop.png) |
 
-| Kitty + Fastfetch + Pokeget | Niri Overview |
+| Wallpaper Deck | Noctalia Launcher |
 |---|---|
-| ![Kitty Fastfetch](./screenshots/4-kitty-fastfetch.png) | ![Niri Overview](./screenshots/5-niri-overview.png) |
+| ![Wallpaper Deck](./screenshots/4-wallpaper-deck.png) | ![Launcher](./screenshots/5-launcher.png) |
+
+| Screen Recorder Popup | Niri Overview |
+|---|---|
+| ![Screen Recorder](./screenshots/6-screen-recorder.png) | ![Niri Overview](./screenshots/7-niri-overview.png) |
 
 ---
 
