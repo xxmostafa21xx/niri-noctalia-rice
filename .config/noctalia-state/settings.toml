@@ -1,11 +1,10 @@
 [bar.default]
 capsule = true
 capsule_padding = 2.0
-center = [ "clock" ]
+center = [ "clock", "notoxus/media-island:now-playing" ]
 compositor_blur = true
 enabled = true
 end = [
-    "notoxus/media-island:now-playing",
     "tmelik/system-monitor:summary",
     "alexander/screen-toolkit:widget",
     "noctalia/timer:bar",
@@ -34,7 +33,7 @@ start = [
 enabled = true
 schema_version = 2
 widget_order = [
-    "desktop-clock@eDP-1",
+    "desktop-widget-clearclock",
     "desktop-widget-0000000000000001",
     "desktop-widget-0000000000000002",
     "desktop-widget-0000000000000004"
@@ -50,6 +49,7 @@ widget_order = [
     box_width = 720.0
     cx = 667.0
     cy = 155.0
+    enabled = false
     output = "eDP-1"
     placement_height = 768.0
     placement_width = 1366.0
@@ -60,7 +60,7 @@ widget_order = [
         background = false
         center_text = true
         clock_style = "digital"
-        font_family = "DejaVu Serif"
+        font_family = "Poppins"
         format = "{:%I:%M:%S %p}"
         shadow = true
         show_seconds = true
@@ -116,6 +116,19 @@ widget_order = [
 
         [desktop_widgets.widget.desktop-widget-0000000000000004.settings]
         background = false
+
+    [desktop_widgets.widget.desktop-widget-clearclock]
+    box_height = 240.0
+    box_width = 760.0
+    cx = 683.0
+    cy = 165.0
+    enabled = true
+    output = "eDP-1"
+    placement_height = 768.0
+    placement_width = 1366.0
+    rotation = 0.0
+    settings = { adaptiveColors = true, adaptiveGradients = true, background = false, clockFontFamily = "Poppins", clockFontSize = 140, clockSeparator = ":", clockShowSeconds = true, clockUse24hFormat = false, dateFontSize = 20, dayFontSize = 68, renderInstance = "desktop-widget-clearclock" }
+    type = "nirusaki/clearclock:desktop"
 
 [idle]
 behavior_order = [ "lock", "screen-off", "lock-and-suspend", "shutdown" ]
@@ -209,7 +222,8 @@ enabled = [
     "noctalia/wallpaper_depth",
     "noctalia/lyrics",
     "h465855hgg/cursor-effects",
-    "noctalia/bongocat"
+    "noctalia/bongocat",
+    "nirusaki/clearclock"
 ]
 
     [[plugins.source]]
@@ -228,7 +242,6 @@ enabled = [
 [theme]
 builtin = "Ayu"
 source = "wallpaper"
-wallpaper_scheme = "m3-content"
 
     [theme.templates]
     builtin_ids = [ "kitty", "gtk3", "gtk4", "qt", "niri", "kcolorscheme", "btop" ]
@@ -241,13 +254,13 @@ directory = "~/Pictures/Wallpapers"
 transition = [ "crt", "honeycomb" ]
 
     [wallpaper.default]
-    path = "/home/mustafa/Pictures/Wallpapers/wallhaven-212d8m.png"
+    path = "/home/mustafa/Pictures/Wallpapers/wallhaven-8g6321.jpg"
 
     [wallpaper.last]
-    path = "/home/mustafa/Pictures/Wallpapers/wallhaven-212d8m.png"
+    path = "/home/mustafa/Pictures/Wallpapers/wallhaven-8g6321.jpg"
 
     [wallpaper.monitors.eDP-1]
-    path = "/home/mustafa/Pictures/Wallpapers/wallhaven-212d8m.png"
+    path = "/home/mustafa/Pictures/Wallpapers/wallhaven-8g6321.jpg"
 
 [widget.clock]
 format = "{:%I:%M:%S %p}"
