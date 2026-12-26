@@ -25,8 +25,10 @@ sudo pacman -S --needed --noconfirm \
   brightnessctl gnome-keyring jq ttf-meslo-nerd ttf-fantasque-nerd sddm \
   qt6-multimedia qt6-svg qt6-5compat qt6-declarative
 
-if command -v paru >/dev/null 2>&1 && ! pacman -Qi noctalia >/dev/null 2>&1; then
-  paru -S --needed --noconfirm noctalia
+if command -v paru >/dev/null 2>&1; then
+  pacman -Qi noctalia >/dev/null 2>&1 || paru -S --needed --noconfirm noctalia
+else
+  echo "WARNING: paru not found. AUR packages (noctalia, pokeget, brave-bin, spicetify-cli, spotify, spotify-adblock) will be skipped."
 fi
 
 # Optional extras
@@ -35,13 +37,22 @@ if ask "Install terminal extras (eza, bat, fzf, zoxide, atuin, lazygit, pokeget)
   command -v paru >/dev/null 2>&1 && paru -S --needed --noconfirm pokeget
 fi
 
-if ask "Install Equibop (Discord) & Spicetify (Spotify) theming?" y; then
+if ask "Install Equibop (Discord) & Spotify + Spicetify + adblock theming?" y; then
   sudo pacman -S --needed --noconfirm equibop
-  command -v paru >/dev/null 2>&1 && paru -S --needed --noconfirm spicetify-cli
+  if command -v paru >/dev/null 2>&1; then
+    paru -S --needed --noconfirm spicetify-cli spotify spotify-adblock
+    sudo chmod a+wr /opt/spotify /opt/spotify/Apps -R 2>/dev/null || true
+  fi
 fi
 
 if ask "Install Brave browser?" n; then
   command -v paru >/dev/null 2>&1 && paru -S --needed --noconfirm brave-bin
+fi
+
+if ask "Install Flatpak + io.github.catpieleaf.Stud?" n; then
+  sudo pacman -S --needed --noconfirm flatpak
+  flatpak remote-add --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo
+  flatpak install -y flathub io.github.catpieleaf.Stud
 fi
 
 echo "==> Copying configs..."
