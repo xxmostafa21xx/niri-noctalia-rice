@@ -2,23 +2,37 @@
 
 ![Desktop & Wallpaper Depth](./screenshots/1-desktop-depth.png)
 
-Custom dark rice built around **Niri** + **Noctalia Shell**, featuring dynamic wallpaper theming, depth-masked desktop widgets, custom Screen Recorder quick-options popup, Gaming Mode toggle, frosted-glass Kitty blur, and Pokeget + Fastfetch.
+Custom dark rice built around **Niri** + **Noctalia Shell**, featuring dynamic wallpaper theming, **ClearClock** depth-masked desktop widgets, **Bongo Cat** keyboard-reactive bar widget, **LazyVim** & **Yazi** with frosted-glass Kitty blur, custom Fish prompt, custom Screen Recorder quick-options popup, Gaming Mode toggle, and Pokeget + Fastfetch.
 
 ---
 
 ## Screenshots
 
-| Kitty + Fastfetch + Pokeget | btop (Noctalia Theme) |
+| Kitty + Fastfetch + Pokeget | LazyVim (Frosted Glass) |
 |---|---|
-| ![Kitty Fastfetch](./screenshots/2-kitty-fastfetch.png) | ![btop](./screenshots/3-kitty-btop.png) |
+| ![Kitty Fastfetch](./screenshots/2-kitty-fastfetch.png) | ![LazyVim](./screenshots/3-kitty-lazyvim.png) |
 
-| Wallpaper Deck | Noctalia Launcher |
+| btop (Noctalia Theme) | Wallpaper Deck |
 |---|---|
-| ![Wallpaper Deck](./screenshots/4-wallpaper-deck.png) | ![Launcher](./screenshots/5-launcher.png) |
+| ![btop](./screenshots/4-kitty-btop.png) | ![Wallpaper Deck](./screenshots/5-wallpaper-deck.png) |
 
-| Screen Recorder Popup | Niri Overview |
+| Noctalia Launcher | Screen Recorder Popup |
 |---|---|
-| ![Screen Recorder](./screenshots/6-screen-recorder.png) | ![Niri Overview](./screenshots/7-niri-overview.png) |
+| ![Launcher](./screenshots/6-launcher.png) | ![Screen Recorder](./screenshots/7-screen-recorder.png) |
+
+| Niri Overview | |
+|---|---|
+| ![Niri Overview](./screenshots/8-niri-overview.png) | |
+
+---
+
+## What's Included
+
+- **Compositor (`niri`)**: 10px gaps, 12px rounded corners (`prefer-no-csd`), 3px active focus ring, frosted-glass `background-effect` blur, spring animations, and auto-floating rules for Picture-in-Picture, audio/network/Bluetooth dialogs, calculators, and file pickers.
+- **Bar & Shell (`noctalia`)**: Top-bar capsule layout with `ClearClock` (12h + seconds, `Outfit` + `Smooch` script overlay, English locale), `Wallpaper Depth` cutout layering, `Bongo Cat` (`evtest` keyboard-reactive), `Media Island`, `Wallpaper Deck` + `Wallhaven`, `Screen Recorder` quick-options popup, `Notes`, `Color Picker`, `Arch Updater`, `Timer`, `Screen Toolkit`, `Keybind Cheatsheet`, and custom `Gaming Mode` toggle.
+- **Lockscreen**: Blurred desktop background (`blur_intensity = 0.7`) with subtle surface tint.
+- **Terminal & Shell (`kitty` + `fish`)**: Frosted-glass Kitty (`background_opacity 0.82`, `cursor_trail 3`), custom two-line Fish prompt with git branch/status, `eza` (`ls`/`ll`/`lt`), `bat` (`cat`), `fzf` (`Ctrl+R` / `Ctrl+T`), and Pokeget + Fastfetch.
+- **Editor & File Manager (`neovim` + `yazi`)**: **LazyVim** with transparent `tokyonight` (`lua/plugins/noctalia.lua`) and **Yazi** (`yazi.toml` / `theme.toml`) styled to match Noctalia.
 
 ---
 
@@ -27,8 +41,8 @@ Custom dark rice built around **Niri** + **Noctalia Shell**, featuring dynamic w
 ### Official Repos (`pacman`)
 ```sh
 sudo pacman -S --needed \
-  niri kitty fish fastfetch btop micro dolphin qt6ct breeze \
-  gpu-screen-recorder slurp mpvpaper mpv socat matugen imagemagick \
+  niri kitty fish neovim yazi eza bat fzf fastfetch btop micro dolphin \
+  qt6ct breeze gpu-screen-recorder slurp socat matugen imagemagick \
   evtest xdg-desktop-portal-gnome python-pillow playerctl brightnessctl \
   gnome-keyring jq ttf-meslo-nerd ttf-fantasque-nerd discord \
   sddm qt6-multimedia qt6-svg qt6-5compat qt6-declarative
@@ -50,11 +64,12 @@ flatpak install flathub io.github.catpieleaf.Stud
 ## 2. Clone & Install the Rice
 
 ```sh
-git clone https://github.com/<YOUR_USERNAME>/niri-noctalia-rice.git
+git clone https://github.com/xxmostafa21xx/niri-noctalia-rice.git
 cd niri-noctalia-rice
 chmod +x install.sh
 ./install.sh
 ```
+> Make sure your user is in the `input` group (`sudo usermod -aG input $USER` and re-login) so **Bongo Cat** reacts to keyboard presses via `evtest`.
 
 ---
 
