@@ -379,6 +379,15 @@ window-rule {
     }
 }
 
+// Extra-rich frosted glass for Kitty terminal.
+window-rule {
+    match app-id="kitty"
+    background-effect {
+        blur true
+        xray false
+    }
+}
+
 binds {
     // Keys consist of modifiers separated by + signs, followed by an XKB key name
     // in the end. To find an XKB name for a particular key, you may use a program
