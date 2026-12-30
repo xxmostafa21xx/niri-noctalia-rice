@@ -1,5 +1,11 @@
 # Niri + Noctalia Rice (CachyOS / Arch Linux)
 
+[![OS: CachyOS / Arch](https://img.shields.io/badge/OS-CachyOS%20%2F%20Arch-1793d1?style=flat-square&logo=archlinux&logoColor=white)](https://archlinux.org/)
+[![WM: Niri](https://img.shields.io/badge/WM-Niri-f38ba8?style=flat-square)](https://github.com/YaLTeR/niri)
+[![Shell: Noctalia](https://img.shields.io/badge/Shell-Noctalia-cba6f7?style=flat-square)](https://github.com/noctalia-dev/noctalia)
+[![Terminal: Kitty + Fish](https://img.shields.io/badge/Terminal-Kitty%20%2B%20Fish-a6e3a1?style=flat-square)](https://sw.kovidgoyal.net/kitty/)
+[![Editor: LazyVim](https://img.shields.io/badge/Editor-LazyVim-89b4fa?style=flat-square&logo=neovim&logoColor=white)](https://www.lazyvim.org/)
+
 ![Desktop & Wallpaper Depth](./screenshots/1-desktop-depth.png)
 
 Custom dark rice built around **Niri** + **Noctalia Shell**, featuring dynamic wallpaper theming, **ClearClock** depth-masked desktop widgets, **Bongo Cat** keyboard-reactive bar widget, **LazyVim** & **Yazi** with frosted-glass Kitty blur, custom Fish prompt, custom Screen Recorder quick-options popup, Gaming Mode toggle, and Pokeget + Fastfetch.

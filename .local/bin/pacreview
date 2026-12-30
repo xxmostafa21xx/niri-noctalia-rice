@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Interactive .pacnew / .pacsave review helper using nvim diff mode
+if ! command -v pacdiff >/dev/null 2>&1; then
+  echo "Error: pacdiff not found. Install pacman-contrib."
+  exit 1
+fi
+
+export DIFFPROG="${DIFFPROG:-nvim -d}"
+echo "==> Reviewing .pacnew / .pacsave files with $DIFFPROG..."
+exec sudo -E pacdiff

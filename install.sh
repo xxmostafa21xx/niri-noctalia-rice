@@ -63,7 +63,9 @@ done
 cp -r "$REPO_DIR/.icons/default" ~/.icons/
 cp "$REPO_DIR/.config/dolphinrc" ~/.config/
 cp "$REPO_DIR/.local/bin/niri-overview-backdrop.sh" ~/.local/bin/
-chmod +x ~/.local/bin/niri-overview-backdrop.sh
+cp "$REPO_DIR/.local/bin/rice-apply-patches" ~/.local/bin/
+cp "$REPO_DIR/.local/bin/pacreview" ~/.local/bin/
+chmod +x ~/.local/bin/niri-overview-backdrop.sh ~/.local/bin/rice-apply-patches ~/.local/bin/pacreview
 cp "$REPO_DIR/.config/noctalia-state/settings.toml" ~/.local/state/noctalia/settings.toml
 
 sed -i "s|/home/mustafa|$HOME|g" \

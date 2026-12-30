@@ -16,7 +16,22 @@ if status is-interactive
 
     # Quick rice helpers
     alias ff='fastfetch'
-    alias rice-push='git -C ~/niri-noctalia-rice push'
+    function rice-push --description 'Stage, commit, and push ~/niri-noctalia-rice'
+        set -l repo "$HOME/niri-noctalia-rice"
+        set -l msg "$argv"
+        if test -z "$msg"
+            set msg "Update rice ($(date '+%Y-%m-%d %H:%M'))"
+        end
+        git -C "$repo" add -A
+        if git -C "$repo" diff --cached --quiet
+            echo "No uncommitted changes in $repo"
+        else
+            git -C "$repo" commit -m "$msg"
+        end
+        git -C "$repo" push
+    end
+    alias pacreview="$HOME/.local/bin/pacreview"
+    alias rice-apply-patches="$HOME/.local/bin/rice-apply-patches"
 
     # fzf keybindings (Ctrl+R history, Ctrl+T files)
     if type -q fzf
@@ -44,3 +59,7 @@ end
 #function fish_greeting
 #    # smth smth
 #end
+
+# bun
+set --export BUN_INSTALL "$HOME/.bun"
+set --export PATH $BUN_INSTALL/bin $PATH

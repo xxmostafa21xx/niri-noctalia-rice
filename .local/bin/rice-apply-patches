@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Re-apply custom Noctalia plugin patches from ~/niri-noctalia-rice
+REPO_DIR="${RICE_DIR:-$HOME/niri-noctalia-rice}"
+MAT_DIR="$HOME/.local/state/noctalia/plugins/materialized"
+
+apply_dir() {
+  local src="$1" dst="$2" name="$3"
+  if [[ -d "$src" && -d "$dst" ]]; then
+    cp -f "$src"/* "$dst"/
+    echo "  ✓ $name"
+  else
+    echo "  - skipped $name (missing dir)"
+  fi
+}
+
+echo "==> Applying Noctalia plugin patches from $REPO_DIR..."
+apply_dir "$REPO_DIR/plugin-patches/screen_recorder"        "$MAT_DIR/official/screen_recorder"         "screen_recorder"
+apply_dir "$REPO_DIR/plugin-patches/system-monitor"         "$MAT_DIR/community/system-monitor"         "system-monitor"
+apply_dir "$REPO_DIR/plugin-patches/clearclock"             "$MAT_DIR/community/clearclock"             "clearclock"
+apply_dir "$REPO_DIR/plugin-patches/niri-workspace-preview" "$MAT_DIR/community/niri-workspace-preview" "niri-workspace-preview"
+apply_dir "$REPO_DIR/plugin-patches/media-island"           "$MAT_DIR/community/media-island"           "media-island"
+
+if command -v noctalia >/dev/null 2>&1 && pgrep -x noctalia >/dev/null 2>&1; then
+  noctalia msg config-reload && echo "==> Noctalia reloaded."
+fi
