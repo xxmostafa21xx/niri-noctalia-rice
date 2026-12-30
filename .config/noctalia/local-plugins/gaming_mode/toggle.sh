@@ -12,7 +12,7 @@ if [[ -f "$STATE_FILE" ]]; then
 EOF
     niri msg action load-config-file >/dev/null 2>&1 || true
 
-    noctalia msg config-set bar.default.enabled true >/dev/null 2>&1 || true
+    noctalia msg bar-show default >/dev/null 2>&1 || true
     noctalia msg config-set bar.default.compositor_blur true >/dev/null 2>&1 || true
     noctalia msg config-set desktop_widgets.enabled true >/dev/null 2>&1 || true
     noctalia msg plugins enable noctalia/mpvpaper >/dev/null 2>&1 || true
@@ -53,7 +53,7 @@ EOF
     noctalia msg plugins disable noctalia/bongocat >/dev/null 2>&1 || true
     noctalia msg config-set desktop_widgets.enabled false >/dev/null 2>&1 || true
     noctalia msg config-set bar.default.compositor_blur false >/dev/null 2>&1 || true
-    noctalia msg config-set bar.default.enabled false >/dev/null 2>&1 || true
+    noctalia msg bar-hide default >/dev/null 2>&1 || true
     noctalia msg power-set performance >/dev/null 2>&1 || true
     noctalia msg caffeine-enable >/dev/null 2>&1 || true
     noctalia msg notification-dnd-set true >/dev/null 2>&1 || true
