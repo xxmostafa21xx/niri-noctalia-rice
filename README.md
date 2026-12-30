@@ -20,16 +20,16 @@ Custom dark rice built around **Niri** + **Noctalia Shell**, featuring dynamic w
 |---|---|
 | ![Launcher](./screenshots/6-launcher.png) | ![Screen Recorder](./screenshots/7-screen-recorder.png) |
 
-| Niri Overview | |
+| Niri Overview | Top Bar (Bongo Cat, Icon-only System Monitor & Recorder) |
 |---|---|
-| ![Niri Overview](./screenshots/8-niri-overview.png) | |
+| ![Niri Overview](./screenshots/8-niri-overview.png) | ![Top Bar](./screenshots/9-topbar.png) |
 
 ---
 
 ## What's Included
 
 - **Compositor (`niri`)**: 10px gaps, 12px rounded corners (`prefer-no-csd`), 3px active focus ring, frosted-glass `background-effect` blur, spring animations, and auto-floating rules for Picture-in-Picture, audio/network/Bluetooth dialogs, calculators, and file pickers.
-- **Bar & Shell (`noctalia`)**: Top-bar capsule layout with `ClearClock` (12h + seconds, `Outfit` + `Smooch` script overlay, English locale), `Wallpaper Depth` cutout layering, `Bongo Cat` (`evtest` keyboard-reactive), `Media Island`, `Wallpaper Deck` + `Wallhaven`, `Screen Recorder` quick-options popup, `Notes`, `Color Picker`, `Arch Updater`, `Timer`, `Screen Toolkit`, `Keybind Cheatsheet`, and custom `Gaming Mode` toggle.
+- **Bar & Shell (`noctalia`)**: Top-bar capsule layout with `ClearClock` (12h without seconds/AM/PM, English locale, stacked `Outfit` + `Smooch` weekday with no overlap), `Wallpaper Depth` cutout layering, `Bongo Cat` (`evtest` keyboard-reactive for both USB and built-in laptop keyboards), icon-only `System Monitor` with full hover tooltip, `Media Island`, `Wallpaper Deck` + `Wallhaven`, `Screen Recorder` (left-click record/stop, right-click quick-options popup for Region/Window/Fullscreen, Mic, System audio, Quality, and FPS), `Notes`, `Color Picker`, `Arch Updater`, `Timer`, `Screen Toolkit`, `Keybind Cheatsheet`, and custom `Gaming Mode` toggle.
 - **Lockscreen**: Blurred desktop background (`blur_intensity = 0.7`) with subtle surface tint.
 - **Terminal & Shell (`kitty` + `fish`)**: Frosted-glass Kitty (`background_opacity 0.82`, `cursor_trail 3`), custom two-line Fish prompt with git branch/status, `eza` (`ls`/`ll`/`lt`), `bat` (`cat`), `fzf` (`Ctrl+R` / `Ctrl+T`), and Pokeget + Fastfetch.
 - **Editor & File Manager (`neovim` + `yazi`)**: **LazyVim** with transparent `tokyonight` (`lua/plugins/noctalia.lua`) and **Yazi** (`yazi.toml` / `theme.toml`) styled to match Noctalia.

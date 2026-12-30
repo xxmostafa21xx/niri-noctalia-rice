@@ -6,10 +6,11 @@
 -- drives the recorder by writing to the "command" channel.
 --
 -- Click mapping:
---   Left click   - stop an active capture, or start recording
---   Right click  - toggle replay buffer, or save replay (when one is running)
+--   Left click   - stop an active capture, or start recording using current options
+--   Right click  - toggle the recording options popup panel
 --   Middle click - save replay buffer
 
+local PANEL_ID = "noctalia/screen_recorder:options"
 local state = "idle" -- idle | pending | recording | replay_pending | replaying
 local available = false
 local RECORDING_STATES = { "recording", "pending" }
@@ -75,19 +76,12 @@ function onClick()
     elseif table.find(REPLAY_STATES, state) then
         send("replay-stop")
     elseif state == "idle" then
-        noctalia.togglePanel("noctalia/screen_recorder:panel")
+        send("start")
     end
 end
 
 function onRightClick()
-    if not available then return end
-    if state == "replaying" then
-        send("replay-save")
-    elseif state == "idle" and noctalia.getConfig("replay_enabled") then
-        send("replay-start")
-    elseif state == "replay_pending" then
-        send("replay-stop")
-    end
+    noctalia.togglePanel(PANEL_ID)
 end
 
 function onMiddleClick()

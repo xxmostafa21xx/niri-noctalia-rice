@@ -134,45 +134,29 @@ local function thresholdPair(name)
   return activity, critical
 end
 
-local function metricColor(value, thresholds, colors)
-  if not colors.highlightValues or type(value) ~= "number" or thresholds[2] == 0 then return nil end
-  if value >= thresholds[2] then return colors.criticalColor end
-  if value >= thresholds[1] then return colors.activityColor end
+local function metricLevel(value, thresholds, colors)
+  if not colors.highlightValues or type(value) ~= "number" or thresholds[2] == 0 then return 0 end
+  if value >= thresholds[2] then return 2 end
+  if value >= thresholds[1] then return 1 end
+  return 0
+end
+
+local function highestColor(checks, colors)
+  local highest = 0
+  for _, check in ipairs(checks) do
+    if check.enabled then
+      local level = metricLevel(check.value, check.thresholds, colors)
+      if level > highest then highest = level end
+    end
+  end
+  if highest == 2 then return colors.criticalColor end
+  if highest == 1 then return colors.activityColor end
   return nil
 end
 
-local function appendDivider(children, key)
-  local mark = barWidget.isVertical() and "─" or "│"
-  table.insert(children, ui.label({ key = key, text = mark, color = "outline_variant", fontWeight = "light" }))
-end
-
-local function appendGroup(children, group, key, showSeparators)
-  if #group == 0 then return end
-  if #children > 0 and showSeparators then appendDivider(children, "divider:" .. key) end
-  for _, child in ipairs(group) do table.insert(children, child) end
-end
-
-local function appendMetric(group, key, glyph, text, value, thresholds, colors, highlightValue)
-  if value == nil and colors.hideUnavailable then return false end
-  local color = metricColor(highlightValue, thresholds, colors)
-  local glyphProps = { key = key .. ":glyph", name = glyph, size = 14 }
-  local labelProps = { key = key .. ":label", text = text }
-  if color ~= nil then
-    glyphProps.color = color
-    labelProps.color = color
-  end
-  table.insert(group, ui.glyph(glyphProps))
-  table.insert(group, ui.label(labelProps))
-  return true
-end
-
-local function renderFallback(glyph, label, tooltip, showTooltip)
-  local container = barWidget.isVertical() and ui.column or ui.row
-  barWidget.render(container({ gap = 4, align = "center" }, {
-    ui.glyph({ name = glyph, size = 14 }),
-    ui.label({ text = label }),
-  }))
-  if showTooltip then barWidget.setTooltip(tooltip) else barWidget.clearTooltip() end
+local function renderFallback(glyph, tooltip)
+  barWidget.render(ui.glyph({ key = "summary:glyph", name = glyph, size = 14 }))
+  barWidget.setTooltip(tooltip)
 end
 
 local function ramDisplay(ram, mode)
@@ -557,7 +541,7 @@ function update()
   if enabledCount == 0 then
     pollTopProcesses(false)
     pollCpuFrequency(false)
-    renderFallback("adjustments", "No metrics", "Enable at least one metric in the widget settings.", settings.showTooltip)
+    renderFallback("adjustments", "Enable at least one metric in the widget settings.")
     return
   end
 
@@ -565,11 +549,10 @@ function update()
   if stats == nil then
     pollTopProcesses(false)
     pollCpuFrequency(false)
-    renderFallback("cpu", "System data unavailable",
-      "System monitoring is disabled or no sample is available yet.", settings.showTooltip)
+    renderFallback("cpu", "System monitoring is disabled or no sample is available yet.")
     return
   end
-  pollTopProcesses(settings.showTooltip and settings.showTopProcesses)
+  pollTopProcesses(settings.showTopProcesses)
 
   local disk = settings.showDisk and noctalia.diskStats(settings.diskPath) or nil
   local gpu = type(stats.gpu) == "table" and stats.gpu or {}
@@ -581,7 +564,7 @@ function update()
   settings.showGpuTemperature = resolveTriState(settings.showGpuTemperatureMode, type(gpu.tempC) == "number")
   settings.showGpuVram = resolveTriState(settings.showGpuVramMode,
     type(gpu.vramUsedBytes) == "number" and type(gpu.vramTotalBytes) == "number")
-  pollCpuFrequency(settings.showTooltip and settings.showCpuDetailsInTooltip and type(cpu.freqMhz) ~= "number")
+  pollCpuFrequency(settings.showCpuDetailsInTooltip and type(cpu.freqMhz) ~= "number")
   updateNetworkSession(stats, net)
   local selectedNet = net
   local networkLabel = "Network session"
@@ -599,46 +582,55 @@ function update()
   local diskUsage = disk and disk.usagePercent or nil
   local rx, tx = selectedNet.rxBytesPerSec, selectedNet.txBytesPerSec
   local sessionRx, sessionTx = networkSessionAmounts(settings.networkInterface, selectedNet)
-  local ramValue, ramText = ramDisplay(ram, settings.ramDisplayMode)
-  local diskValue, diskText = diskDisplay(disk, settings.diskDisplayMode)
+  local ramValue = ramDisplay(ram, settings.ramDisplayMode)
+  local diskValue = diskDisplay(disk, settings.diskDisplayMode)
 
   local colors = { highlightValues = settings.highlightValues, hideUnavailable = settings.hideUnavailable,
     activityColor = settings.activityColor, criticalColor = settings.criticalColor }
-  local children, processor, graphics, memory, storage, network = {}, {}, {}, {}, {}, {}
-  local shown = {}
+  local shown = {
+    cpuUsage = settings.showCpuUsage and (cpuUsage ~= nil or not settings.hideUnavailable),
+    cpuTemperature = settings.showCpuTemperature and (cpuTemp ~= nil or not settings.hideUnavailable),
+    gpuUsage = settings.showGpuUsage and (gpuUsage ~= nil or not settings.hideUnavailable),
+    gpuTemperature = settings.showGpuTemperature and (gpuTemp ~= nil or not settings.hideUnavailable),
+    gpuVram = settings.showGpuVram and (gpuVram ~= nil or not settings.hideUnavailable),
+    ram = settings.showRam and (ramValue ~= nil or not settings.hideUnavailable),
+    swap = settings.showSwap and (swapUsage ~= nil or not settings.hideUnavailable),
+    disk = settings.showDisk and (diskValue ~= nil or not settings.hideUnavailable),
+    download = settings.showDownload and (rx ~= nil or not settings.hideUnavailable),
+    upload = settings.showUpload and (tx ~= nil or not settings.hideUnavailable),
+  }
 
-  if settings.showCpuUsage then shown.cpuUsage = appendMetric(processor, "cpu-usage", "cpu", formatPercent(cpuUsage), cpuUsage, thresholds.cpu_usage, colors, cpuUsage) end
-  if settings.showCpuTemperature then shown.cpuTemperature = appendMetric(processor, "cpu-temperature", "temperature", formatTemperature(cpuTemp), cpuTemp, thresholds.cpu_temp, colors, cpuTemp) end
-  if settings.showGpuUsage then shown.gpuUsage = appendMetric(graphics, "gpu-usage", "device-desktop", formatPercent(gpuUsage), gpuUsage, thresholds.gpu_usage, colors, gpuUsage) end
-  if settings.showGpuTemperature then shown.gpuTemperature = appendMetric(graphics, "gpu-temperature", "temperature", formatTemperature(gpuTemp), gpuTemp, thresholds.gpu_temp, colors, gpuTemp) end
-  if settings.showGpuVram then shown.gpuVram = appendMetric(graphics, "gpu-vram", "memory", formatPercent(gpuVram), gpuVram, thresholds.gpu_vram, colors, gpuVram) end
-  if settings.showRam then shown.ram = appendMetric(memory, "ram", "server-2", ramText, ramValue, thresholds.ram_pct, colors, ramUsage) end
-  if settings.showSwap then shown.swap = appendMetric(memory, "swap", "arrows-exchange", formatPercent(swapUsage), swapUsage, thresholds.swap_pct, colors, swapUsage) end
-  if settings.showDisk then shown.disk = appendMetric(storage, "disk", "database", diskText, diskValue, thresholds.disk_used_pct, colors, diskUsage) end
-  if settings.showDownload then shown.download = appendMetric(network, "download", "arrow-down", formatRate(rx, settings.compactNetwork), rx, thresholds.net_rx, colors, rx and rx / NETWORK_MEGABYTE or nil) end
-  if settings.showUpload then shown.upload = appendMetric(network, "upload", "arrow-up", formatRate(tx, settings.compactNetwork), tx, thresholds.net_tx, colors, tx and tx / NETWORK_MEGABYTE or nil) end
-
-  appendGroup(children, processor, "processor", settings.showSeparators)
-  appendGroup(children, graphics, "graphics", settings.showSeparators)
-  appendGroup(children, memory, "memory", settings.showSeparators)
-  appendGroup(children, storage, "storage", settings.showSeparators)
-  appendGroup(children, network, "network", settings.showSeparators)
-  if #children == 0 then
-    renderFallback("alert-circle", "No data", "All enabled metrics are currently unavailable.", settings.showTooltip)
+  local anyShown = false
+  for _, visible in pairs(shown) do
+    if visible then
+      anyShown = true
+      break
+    end
+  end
+  if not anyShown then
+    renderFallback("alert-circle", "All enabled metrics are currently unavailable.")
     return
   end
 
-  barWidget.render(ui.row({ align = "center" }, {
-    ui.glyph({ name = "cpu", size = 15 }),
-  }))
-  if not settings.showTooltip then barWidget.clearTooltip() return end
+  local summaryColor = highestColor({
+    { enabled = shown.cpuUsage, value = cpuUsage, thresholds = thresholds.cpu_usage },
+    { enabled = shown.cpuTemperature, value = cpuTemp, thresholds = thresholds.cpu_temp },
+    { enabled = shown.ram, value = ramUsage, thresholds = thresholds.ram_pct },
+    { enabled = shown.disk, value = diskUsage, thresholds = thresholds.disk_used_pct },
+  }, colors)
+
+  local glyphProps = { key = "summary:glyph", name = "cpu", size = 14 }
+  if summaryColor ~= nil then glyphProps.color = summaryColor end
+  barWidget.render(ui.glyph(glyphProps))
 
   local rows = {}
-  if settings.showCpuDetailsInTooltip and (shown.cpuUsage or shown.cpuTemperature) then
+  if shown.cpuUsage or shown.cpuTemperature then
     addTooltipRow(rows, shown.cpuUsage, "CPU usage", formatPercent(cpuUsage))
     addTooltipRow(rows, shown.cpuTemperature, "CPU temperature", formatTemperature(cpuTemp))
-    table.insert(rows, { key = "CPU frequency", value = formatFrequency(cpu.freqMhz or cpuFreqMonitor.freqMhz) })
-    table.insert(rows, { key = "Load 1 / 5 / 15", value = formatLoad(stats.loadAvg) })
+    if settings.showCpuDetailsInTooltip then
+      table.insert(rows, { key = "CPU frequency", value = formatFrequency(cpu.freqMhz or cpuFreqMonitor.freqMhz) })
+      table.insert(rows, { key = "Load 1 / 5 / 15", value = formatLoad(stats.loadAvg) })
+    end
   end
   if shown.gpuUsage or shown.gpuTemperature or shown.gpuVram then
     addTooltipRow(rows, shown.gpuUsage, "GPU usage", formatPercent(gpuUsage))
@@ -657,10 +649,19 @@ function update()
   addTooltipRow(rows, shown.disk, "Disk " .. settings.diskPath,
     formatUsageAmounts(diskUsage, diskUsedBytes, disk and disk.totalBytes or nil))
   if shown.download or shown.upload then
-    local parts = {}
-    if shown.download then table.insert(parts, "RX " .. formatBinary(sessionRx)) end
-    if shown.upload then table.insert(parts, "TX " .. formatBinary(sessionTx)) end
-    table.insert(rows, { key = networkLabel, value = table.concat(parts, " · ") })
+    local rateParts = {}
+    local sessionParts = {}
+    if shown.download then
+      table.insert(rateParts, "RX " .. formatRate(rx, settings.compactNetwork))
+      table.insert(sessionParts, "RX " .. formatBinary(sessionRx))
+    end
+    if shown.upload then
+      table.insert(rateParts, "TX " .. formatRate(tx, settings.compactNetwork))
+      table.insert(sessionParts, "TX " .. formatBinary(sessionTx))
+    end
+    table.insert(rows, { key = settings.networkInterface ~= "" and ("Network (" .. settings.networkInterface .. ")") or "Network",
+      value = table.concat(rateParts, " · ") })
+    table.insert(rows, { key = networkLabel, value = table.concat(sessionParts, " · ") })
   end
   if settings.showTopProcesses then
     addTooltipRow(rows, processMonitor.topCpu ~= nil or not settings.hideUnavailable,

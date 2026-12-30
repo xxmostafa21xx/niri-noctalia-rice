@@ -1,3 +1,5 @@
+config_version = 20
+
 [bar.default]
 capsule = true
 capsule_padding = 2.0
@@ -16,7 +18,6 @@ end = [
     "network",
     "bluetooth",
     "volume",
-    "brightness",
     "battery",
     "control-center",
     "session"
@@ -118,7 +119,7 @@ widget_order = [
         clockFontFamily = "Outfit"
         clockFontSize = 104
         clockSeparator = ":"
-        clockShowSeconds = true
+        clockShowSeconds = false
         clockUse24hFormat = false
         dateFontFamily = "Outfit"
         dateFontSize = 16
@@ -201,7 +202,7 @@ extra_wallpaper_dir = "/home/mustafa/Pictures/Wallpapers"
 wallpaper_dir = "/home/mustafa/Pictures/Wallpapers"
 
 [plugin_settings."noctalia/wallhaven"]
-api_key = "Q3PJit4LyrFssvV6t61x4OC2tQuSOU7A"
+api_key = ""
 
 [plugins]
 enabled = [
@@ -217,22 +218,25 @@ enabled = [
     "alexander/screen-toolkit",
     "noctalia/timer",
     "kenn/keybind-cheatsheet",
-    "noctalia/wallpaper_depth",
-    "noctalia/lyrics",
-    "h465855hgg/cursor-effects",
-    "nirusaki/clearclock",
     "yuuto/arch-updater",
     "noctalia/notes",
     "oldirtty/color_picker",
-    "noctalia/bongocat"
+    "noctalia/mpvpaper",
+    "noctalia/wallpaper_depth",
+    "h465855hgg/cursor-effects",
+    "noctalia/lyrics",
+    "noctalia/bongocat",
+    "nirusaki/clearclock"
 ]
 
     [[plugins.source]]
     kind = "git"
+    location = "https://github.com/noctalia-dev/official-plugins"
     name = "official"
 
     [[plugins.source]]
     kind = "git"
+    location = "https://github.com/noctalia-dev/community-plugins"
     name = "community"
 
     [[plugins.source]]
@@ -246,22 +250,30 @@ source = "wallpaper"
 
     [theme.templates]
     builtin_ids = [ "kitty", "gtk3", "gtk4", "qt", "niri", "kcolorscheme", "btop" ]
-    community_ids = [ "brave", "micro", "fastfetch", "discord", "spicetify-noctalia", "papirus-icons", "lazygit" ]
-    enable_builtin_templates = true
-    enable_community_templates = true
 
 [wallpaper]
 directory = "~/Pictures/Wallpapers"
 transition = [ "crt", "honeycomb" ]
 
     [wallpaper.default]
-    path = "/home/mustafa/Pictures/Wallpapers/wallhaven-k8r5d6.jpg"
+    path = "/home/mustafa/Pictures/Wallpapers/wallhaven-8g6321.jpg"
 
     [wallpaper.last]
-    path = "/home/mustafa/Pictures/Wallpapers/wallhaven-k8r5d6.jpg"
+    path = "/home/mustafa/Pictures/Wallpapers/wallhaven-8g6321.jpg"
 
     [wallpaper.monitors.eDP-1]
-    path = "/home/mustafa/Pictures/Wallpapers/wallhaven-k8r5d6.jpg"
+    path = "/home/mustafa/Pictures/Wallpapers/wallhaven-8g6321.jpg"
+
+[widget."noctalia/bongocat:cat"]
+audio_spectrum = false
+input_devices = [
+    "/dev/input/by-id/usb-SONiX_USB_DEVICE-event-kbd",
+    "/dev/input/by-id/usb-SONiX_USB_DEVICE-if01-event-kbd",
+    "/dev/input/by-path/platform-i8042-serio-0-event-kbd"
+]
 
 [widget.clock]
 format = "{:%I:%M:%S %p}"
+
+[widget.network]
+show_label = false

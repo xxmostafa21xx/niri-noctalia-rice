@@ -33,12 +33,7 @@ local lastStatusKey
 
 -- ── Helpers ──────────────────────────────────────────────────────────────
 
-local activeOverrides = {}
-
 local function cfg(key)
-    if activeOverrides[key] ~= nil then
-        return activeOverrides[key]
-    end
     return noctalia.getConfig(key)
 end
 
@@ -46,19 +41,107 @@ local function log(msg)
     noctalia.log(`screen_recorder: {msg}`)
 end
 
-local function scaledVideoQp(codec, qp)
-    return qp * (if codec == "vp8" then 2 elseif codec == "av1" or codec == "vp9" then 4 else 1)
+local QUALITY_PRESETS = {
+    high = "very_high",
+    balanced = "high",
+    small = "medium",
+}
+
+local VALID_FPS = { [30] = true, [60] = true }
+
+local runtimeOptions = nil
+
+local function defaultOptionsFromConfig()
+    local src = cfg("video_source")
+    if src ~= "focused" and src ~= "portal" and src ~= "region" then
+        src = "portal"
+    end
+
+    local audioSrc = cfg("audio_source")
+    local sysAudio = audioSrc == "default_output" or audioSrc == "both"
+    local micAudio = audioSrc == "default_input" or audioSrc == "both"
+
+    local qp = tonumber(cfg("video_qp")) or 25
+    local quality = if qp <= 22 then "high" elseif qp <= 28 then "balanced" else "small"
+
+    local fps = tonumber(cfg("frame_rate")) or 60
+    if not VALID_FPS[fps] then
+        fps = if fps < 45 then 30 else 60
+    end
+
+    return {
+        source = src,
+        micAudio = micAudio,
+        systemAudio = sysAudio,
+        quality = quality,
+        fps = fps,
+    }
 end
 
-local function buildVideoBitrateFlags(codec)
+local function normalizeOptions(raw)
+    local base = defaultOptionsFromConfig()
+    if type(raw) ~= "table" then
+        return base
+    end
+
+    local src = raw.source
+    if src == "focused" or src == "portal" or src == "region" then
+        base.source = src
+    end
+    if type(raw.micAudio) == "boolean" then
+        base.micAudio = raw.micAudio
+    end
+    if type(raw.systemAudio) == "boolean" then
+        base.systemAudio = raw.systemAudio
+    end
+    if type(raw.quality) == "string" and QUALITY_PRESETS[raw.quality] ~= nil then
+        base.quality = raw.quality
+    end
+    local fps = tonumber(raw.fps)
+    if fps ~= nil and VALID_FPS[fps] then
+        base.fps = fps
+    end
+    return base
+end
+
+local function currentOptions()
+    if runtimeOptions == nil then
+        local existing = noctalia.state.get("options")
+        runtimeOptions = normalizeOptions(existing)
+        if type(existing) ~= "table" then
+            noctalia.state.set("options", runtimeOptions)
+        end
+    end
+    return runtimeOptions
+end
+
+local function qpToPreset(qp)
+    local v = tonumber(qp) or 25
+    if v <= 20 then
+        return "ultra"
+    elseif v <= 25 then
+        return "very_high"
+    elseif v <= 30 then
+        return "high"
+    else
+        return "medium"
+    end
+end
+
+local function buildVideoBitrateFlags(_codec)
     local mode = cfg("video_bitrate_mode")
+    local opts = currentOptions()
+
+    -- Always prefer gpu-screen-recorder's native -bm qp -q <preset> flags over
+    -- overriding FFmpeg's internal option dict via -ffmpeg-video-opts qp=<n>.
     if mode == "qp" then
-        local qp = scaledVideoQp(codec, cfg("video_qp"))
-        return `-bm qp -ffmpeg-video-opts qp={qp}`
+        local preset = QUALITY_PRESETS[opts.quality] or qpToPreset(cfg("video_qp"))
+        return `-bm qp -q {preset}`
     end
 
     if mode == "vbr" then
-        return `-bm vbr -q {cfg("video_quality")}`
+        local preset = QUALITY_PRESETS[opts.quality] or cfg("video_quality")
+        return `-bm vbr -q {preset}`
     end
 
     if mode == "cbr" then
@@ -69,7 +152,7 @@ local function buildVideoBitrateFlags(codec)
         end
         return `-bm cbr -q {bitrate}`
     end
-    return ""
+    return `-bm qp -q {QUALITY_PRESETS[opts.quality] or "very_high"}`
 end
 
 -- Where gpu-screen-recorder's own stdout/stderr is captured so its failure reason
@@ -284,19 +367,20 @@ end
 -- ── Command builders ─────────────────────────────────────────────────────
 
 local function buildAudioFlags()
-    local source = cfg("audio_source")
+    local opts = currentOptions()
     local codec = cfg("audio_codec")
-    if source == "none" then return "" end
-
-    -- 0 = automatic: omit -ab so gpu-screen-recorder uses its own per-codec default.
     local bitrate = cfg("audio_bitrate")
     local bitrateFlag = if type(bitrate) == "number" and bitrate > 0 then `-ab {bitrate}` else ""
 
-    if source == "both" then
+    if opts.systemAudio and opts.micAudio then
         return `-ac {codec} {bitrateFlag} -a "default_output|default_input"`
+    elseif opts.systemAudio then
+        return `-ac {codec} {bitrateFlag} -a default_output`
+    elseif opts.micAudio then
+        return `-ac {codec} {bitrateFlag} -a default_input`
     end
 
-    if source == "custom" then
+    if cfg("audio_source") == "custom" then
         local sources = cfg("custom_audio_sources")
         if sources == "" then return "" end
 
@@ -310,7 +394,7 @@ local function buildAudioFlags()
         return `-ac {codec} {bitrateFlag} {table.concat(flags, " ")}`
     end
 
-    return `-ac {codec} {bitrateFlag} -a {source}`
+    return ""
 end
 
 local function buildResolutionFlag()
@@ -344,6 +428,11 @@ local VIDEO_SOURCES = { focused = true, portal = true, region = true }
 local function selectedVideoSource(sourceOverride)
     if sourceOverride ~= nil and VIDEO_SOURCES[sourceOverride] then
         return sourceOverride
+    end
+
+    local opts = currentOptions()
+    if VIDEO_SOURCES[opts.source] then
+        return opts.source
     end
 
     local configured = cfg("video_source")
@@ -438,7 +527,7 @@ local function buildRecordCommand(focusedOutputName, sourceOverride)
     outputPath = `{dir}{filename}`
 
     local fm = cfg("frame_rate_mode")
-    local fps = cfg("frame_rate")
+    local fps = currentOptions().fps or cfg("frame_rate")
     local codec = cfg("video_codec")
     if cfg("video_encoder") == "cpu" and codec ~= "h264" then
         log(`cpu encoder forces h264 (configured {codec})`)
@@ -450,7 +539,7 @@ local function buildRecordCommand(focusedOutputName, sourceOverride)
 
     local cursor = if cfg("show_cursor") then "yes" else "no"
     local cr = cfg("color_range")
-    local restore = if cfg("restore_portal") then "-restore-portal-session yes" else ""
+    local restore = if cfg("restore_portal") then "-restore-portal-session yes" else "-restore-portal-session no"
     local audioFlags = buildAudioFlags()
     local resFlag = buildResolutionFlag()
     local encoderFlag = buildEncoderFlag()
@@ -477,7 +566,7 @@ local function buildReplayCommand(focusedOutputName, sourceOverride)
     local duration = cfg("replay_duration")
     local storage = cfg("replay_storage")
     local fm = cfg("frame_rate_mode")
-    local fps = cfg("frame_rate")
+    local fps = currentOptions().fps or cfg("frame_rate")
     local codec = cfg("video_codec")
     if cfg("video_encoder") == "cpu" and codec ~= "h264" then
         log(`cpu encoder forces h264 (configured {codec})`)
@@ -489,7 +578,7 @@ local function buildReplayCommand(focusedOutputName, sourceOverride)
 
     local cursor = if cfg("show_cursor") then "yes" else "no"
     local cr = cfg("color_range")
-    local restore = if cfg("restore_portal") then "-restore-portal-session yes" else ""
+    local restore = if cfg("restore_portal") then "-restore-portal-session yes" else "-restore-portal-session no"
     local audioFlags = buildAudioFlags()
     local resFlag = buildResolutionFlag()
     local encoderFlag = buildEncoderFlag()
@@ -838,6 +927,14 @@ function onConfigChanged()
     updateRegionOverlay()
 end
 
+-- Seed and track runtime options edited from the right-click options panel.
+currentOptions()
+noctalia.state.watch("options", function(nextOpts)
+    if type(nextOpts) == "table" then
+        runtimeOptions = normalizeOptions(nextOpts)
+    end
+end)
+
 -- Buttons on the "Recording saved" notification; `path` is the saved file.
 function onRecordingSavedAction(actionId, path)
     if actionId == "open" then
@@ -849,11 +946,6 @@ end
 
 -- The widget and shortcut drive the recorder by publishing to this channel.
 noctalia.state.watch("command", function(cmd)
-    if type(cmd) == "table" and type(cmd.overrides) == "table" then
-        activeOverrides = cmd.overrides
-    elseif type(cmd) == "table" and cmd.action == "start" then
-        activeOverrides = {}
-    end
     local action = if type(cmd) == "table" and cmd.action ~= nil then cmd.action else cmd
     if type(action) == "string" then
         onIpc(action, if type(cmd) == "table" then cmd else nil)
