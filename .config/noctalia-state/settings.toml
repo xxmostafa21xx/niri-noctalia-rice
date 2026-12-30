@@ -204,6 +204,9 @@ wallpaper_dir = "/home/mustafa/Pictures/Wallpapers"
 [plugin_settings."noctalia/wallhaven"]
 api_key = ""
 
+[plugin_settings."yuuto/arch-updater"]
+auto_check_hours = 6
+
 [plugins]
 enabled = [
     "vn1k/cursor",
